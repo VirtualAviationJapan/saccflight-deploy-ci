@@ -25,14 +25,14 @@ jobs:
       pull-requests: write
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
           submodules: recursive
 
       - name: Setup uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        uses: astral-sh/setup-uv@v10.4.2
 
       - name: Find next upstream release
         id: next-release
@@ -53,7 +53,7 @@ jobs:
 
       - name: Create update pull request
         if: steps.next-release.outputs.next_release != ''
-        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+        uses: peter-evans/create-pull-request@v8.1.1
         with:
           token: ${{ github.token }}
           commit-message: "chore: update SaccFlight to ${{ steps.next-release.outputs.next_release }}"
