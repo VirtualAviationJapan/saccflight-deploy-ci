@@ -32,7 +32,7 @@ jobs:
       version: ${{ steps.set-version.outputs.version }}
     steps:
       # Checkout
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           path: 'main-repo'
           submodules: true
@@ -77,7 +77,7 @@ jobs:
 
       - name: Create GitHub Release
         if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@v3.1.1
         with:
           # The body of the release. You can customize this.
           body: "Release version v${{ steps.set-version.outputs.version }}"
@@ -93,7 +93,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # Checkout VPM Repository
-      - uses: actions/create-github-app-token@v3
+      - uses: actions/create-github-app-token@v3.5.0
         id: app-token
         with:
           app-id: ${{ vars.APP_ID }}
@@ -116,7 +116,7 @@ jobs:
           extract: true
 
       - name: Create Pull Request
-        uses: peter-evans/create-pull-request@v8
+        uses: peter-evans/create-pull-request@v8.1.5
         with:
           token: ${{ steps.app-token.outputs.token }}
           path: vpm-repo
