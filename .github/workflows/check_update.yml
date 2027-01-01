@@ -53,7 +53,7 @@ jobs:
 
       - name: Create update pull request
         if: steps.next-release.outputs.next_release != ''
-        uses: peter-evans/create-pull-request@v8.1.1
+        uses: peter-evans/create-pull-request@v8.1.5
         with:
           token: ${{ github.token }}
           commit-message: "chore: update SaccFlight to ${{ steps.next-release.outputs.next_release }}"
